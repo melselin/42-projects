@@ -1,0 +1,25 @@
+# build output
+*.o
+*.a
+*.d
+obj/
+*.dSYM/
+
+# programs
+/c/push_swap/push_swap
+/unix/minitalk/client
+/unix/minitalk/server
+/unix/philosophers/philo
+/unix/minishell/minishell
+/games/so_long/so_long
+/games/so_long/mlx/
+/games/cub3d/cub3D
+/web/webserv/webserv
+
+# secrets and editor files
+.env
+.env.*
+.idea/
+.vscode/
+.DS_Store
+*.swp

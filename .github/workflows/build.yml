@@ -1,0 +1,71 @@
+name: build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install libraries
+        run: sudo apt-get update -q && sudo apt-get install -yq libreadline-dev libx11-dev libxext-dev libbsd-dev
+      - name: libft, ft_printf, get_next_line
+        run: |
+          make -C c/libft
+          make -C c/ft_printf
+          cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 -c c/get_next_line/get_next_line.c -o /dev/null
+          cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 -c c/get_next_line/get_next_line_bonus.c -o /dev/null
+      - name: push_swap sorts 100 random numbers
+        run: |
+          make -C c/push_swap
+          python3 .github/check_push_swap.py
+      - name: philosophers eat and nobody starves
+        run: |
+          make -C unix/philosophers
+          timeout 20 ./unix/philosophers/philo 5 800 200 200 7 | tee out.txt
+          ! grep -qi died out.txt
+      - name: minitalk delivers a message
+        run: |
+          make -C unix/minitalk
+          stdbuf -o0 ./unix/minitalk/server > got.txt & sleep 1
+          timeout 20 ./unix/minitalk/client $! "hello from the client"
+          sleep 1; cat got.txt; grep -q "hello from the client" got.txt
+      - name: minishell
+        run: make -C unix/minishell
+      - name: cub3d and so_long
+        run: |
+          make -C games/cub3d
+          cp -r games/cub3d/mlx games/so_long/mlx
+          make -C games/so_long
+  cpp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Every C++ exercise compiles
+        run: |
+          failed=0
+          for dir in cpp/cpp*/ex*; do
+            make -s -C "$dir" || { echo "::error::$dir does not compile"; failed=1; }
+          done
+          exit $failed
+      - name: RPN and PmergeMe
+        run: |
+          test "$(./cpp/cpp09/ex01/RPN '8 9 * 9 - 9 - 9 - 4 - 1 +')" = 42
+          ./cpp/cpp09/ex02/PmergeMe 3 5 9 7 4
+      - name: webserv answers
+        run: |
+          cd web/webserv
+          make
+          ./webserv config/default.config & sleep 2
+          curl -fsS http://localhost:8080/ | grep -qi '<html'
+  inception:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: touch web/inception/srcs/.env && docker compose -f web/inception/srcs/docker-compose.yml config --quiet

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Inception - Got(h) Tea?</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Courier New', monospace;
+    background: black;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ===== BACKGROUND GLOW ===== */
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, #2b0b2b, #1a1a3e, #0a2a2a, #2b1a0b);
+    animation: bgMove 10s linear infinite;
+    filter: blur(60px);
+    opacity: 0.4;
+}
+
+@keyframes bgMove {
+    0% { transform: translate(0,0); }
+    50% { transform: translate(-25%, -25%); }
+    100% { transform: translate(0,0); }
+}
+
+/* ===== PARTICLES ===== */
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #9b59b6;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: float 6s infinite ease-in-out;
+    box-shadow: 0 0 5px #9b59b6;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { transform: translateY(-800px); opacity: 0; }
+}
+
+/* ===== MAIN BOX ===== */
+.container {
+    position: relative;
+    z-index: 10;
+    background: rgba(20,10,30,0.7);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 40px rgba(155,89,182,0.4);
+    border: 1px solid rgba(155,89,182,0.3);
+}
+
+/* ===== TITLE GOTH ===== */
+h1 {
+    font-size: 3em;
+    margin: 0;
+    letter-spacing: 4px;
+    font-weight: normal;
+    animation: flicker 3s infinite;
+}
+
+@keyframes flicker {
+    0% { text-shadow: 0 0 5px #9b59b6; }
+    50% { text-shadow: 0 0 20px #9b59b6, 0 0 5px #8e44ad; }
+    100% { text-shadow: 0 0 5px #9b59b6; }
+}
+
+h1 span {
+    font-style: italic;
+}
+
+p {
+    font-size: 1.1em;
+    letter-spacing: 2px;
+    opacity: 0.8;
+    margin: 15px 0;
+}
+
+.tagline {
+    font-size: 0.9em;
+    color: #b8860b;
+    text-shadow: 0 0 5px #b8860b;
+    margin: 10px 0;
+}
+
+.tea-byline {
+    font-size: 0.8em;
+    opacity: 0.5;
+    margin-top: 10px;
+}
+
+a {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 24px;
+    background: transparent;
+    border: 1px solid #9b59b6;
+    color: #9b59b6;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: 0.3s;
+    letter-spacing: 2px;
+    font-size: 0.9em;
+}
+
+a:hover {
+    background: #9b59b6;
+    color: black;
+    box-shadow: 0 0 20px rgba(155,89,182,0.6);
+    transform: scale(1.05);
+}
+
+/* ===== TEA GIF ===== */
+.tea-gif {
+    width: 220px;
+    margin: 0 auto 15px;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid rgba(155,89,182,0.4);
+}
+
+.tenor-gif-embed {
+    width: 100%;
+    pointer-events: none;
+}
+
+/* ===== MOUSE GLOW ===== */
+.glow-cursor {
+    position: fixed;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(155,89,182,0.8), transparent 70%);
+    box-shadow: 0 0 30px rgba(155,89,182,0.6),
+                0 0 60px rgba(128,0,128,0.3);
+    transform: translate(-50%, -50%);
+    mix-blend-mode: screen;
+    z-index: 9999;
+}
+
+/* ===== PORTAL ===== */
+.portal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9998;
+    background: radial-gradient(circle,
+        rgba(155,89,182,1) 0%,
+        rgba(100,50,150,0.8) 30%,
+        rgba(0,0,0,0) 70%);
+    box-shadow: 0 0 40px rgba(155,89,182,0.8),
+                0 0 80px rgba(100,50,150,0.5);
+    animation: portalOpen 1.2s ease-out forwards;
+}
+
+@keyframes portalOpen {
+    0% { transform: translate(-50%, -50%) scale(0.1); opacity: 1; }
+    50% { opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(60); opacity: 0; }
+}
+
+/* flash */
+.flash {
+    position: fixed;
+    inset: 0;
+    background: #2b0b2b;
+    opacity: 0;
+    z-index: 9997;
+    pointer-events: none;
+    animation: flashAnim 0.6s ease-out;
+}
+
+@keyframes flashAnim {
+    0% { opacity: 0; }
+    20% { opacity: 0.6; }
+    100% { opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow-cursor"></div>
+
+<div class="container">
+    <div class="tea-gif">
+        <div class="tenor-gif-embed" data-postid="24188007" data-share-method="host" data-aspect-ratio="1.78771" data-width="100%">
+            <a href="https://tenor.com/view/panty-and-stocking-stocking-tea-tea-time-angel-gif-24188007">Panty And Stocking Tea GIF</a>
+            from <a href="https://tenor.com/search/panty+and+stocking-gifs">Panty And Stocking GIFs</a>
+        </div>
+        <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+    </div>
+    <h1>Got(h) <span>Tea?</span></h1>
+    <div class="tagline">🍫 ChocoMel is also accepted! 🍫</div>
+    <p>dark tea ceremony</p>
+    <div class="tea-byline">🍵 ₿ ⛧</div>
+    <a href="https://mwelfrin.42.fr">enter the void →</a>
+</div>
+
+<script>
+// ===== PARTICLES =====
+for(let i=0;i<50;i++){
+    let p = document.createElement("div");
+    p.className = "particle";
+    p.style.left = Math.random()*100 + "vw";
+    p.style.top = Math.random()*100 + "vh";
+    p.style.width = (2+Math.random()*4) + "px";
+    p.style.height = p.style.width;
+    p.style.animationDuration = (3+Math.random()*7) + "s";
+    p.style.animationDelay = Math.random()*5 + "s";
+    document.body.appendChild(p);
+}
+
+// ===== MOUSE FOLLOW GLOW =====
+const cursor = document.querySelector(".glow-cursor");
+
+document.addEventListener("mousemove", (e) => {
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+});
+
+// ===== PORTAL ON CLICK =====
+document.addEventListener("click", (e) => {
+
+    const portal = document.createElement("div");
+    portal.className = "portal";
+    portal.style.left = e.clientX + "px";
+    portal.style.top = e.clientY + "px";
+    document.body.appendChild(portal);
+
+    const flash = document.createElement("div");
+    flash.className = "flash";
+    document.body.appendChild(flash);
+
+    setTimeout(() => {
+        portal.remove();
+        flash.remove();
+    }, 1200);
+});
+</script>
+
+</body>
+</html>

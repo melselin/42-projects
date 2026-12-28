@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Did You Know That There's a Webserver Under Ocean Blvd 🌊</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="backdrop"></div>
+  <div class="backdrop glow-a"></div>
+  <div class="backdrop glow-b"></div>
+
+  <header class="hero shell">
+    <div class="hero-copy">
+      <div class="title-badge" aria-hidden="true">🌊 🫧 🐚</div>
+      <p class="eyebrow">HTTP demo stage</p>
+      <h1>Did You Know That There's a Webserver Under Ocean Blvd</h1>
+      <p class="lede">
+        A tide-washed landing page for the project: static files, file uploads,
+        redirects, autoindex, error pages, and CGI routes in one cinematic shell.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-solid" href="/files/">Open autoindex</a>
+        <a class="button button-ghost" href="/cgi-bin/echo.py?name=melisa">Test Python CGI</a>
+        <a class="button button-ghost" href="/cgi-bin/test.php?name=melisa">Test PHP CGI</a>
+        <a class="button button-ghost" href="/old-path">Hit redirect</a>
+        <a class="button button-ghost" href="/session-demo">Start a session</a>
+      </div>
+    </div>
+
+    <aside class="hero-card">
+      <figure class="cover-art">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80" alt="Free ocean photograph with rolling waves and a moody horizon">
+        <figcaption>
+          <span>🌊</span>
+          <strong>Ocean boulevard 🐚</strong>
+        </figcaption>
+      </figure>
+      <p class="hero-label">Tonight's program</p>
+      <div class="signal-scroll">
+      <ul class="signal-list">
+        <li><span>GET</span><strong>/</strong><em>landing page</em></li>
+        <li><span>POST</span><strong>/upload</strong><em>multipart file drop</em></li>
+        <li><span>DELETE</span><strong>/upload/&lt;file&gt;</strong><em>remove an uploaded file</em></li>
+        <li><span>GET</span><strong>/files/</strong><em>autoindex sample</em></li>
+        <li><span>GET</span><strong>/cgi-bin/echo.py</strong><em>Python CGI stage</em></li>
+        <li><span>GET</span><strong>/cgi-bin/test.php</strong><em>PHP CGI stage</em></li>
+        <li><span>301</span><strong>/old-path</strong><em>route to the front door</em></li>
+        <li><span>GET</span><strong>/session-demo</strong><em>cookie + session bonus</em></li>
+        <li><span>GET</span><strong>/cgi-bin/cookie_test.py</strong><em>CGI cookie stage</em></li>
+      </ul>
+      </div>
+    </aside>
+  </header>
+
+  <main class="shell grid">
+    <section class="panel panel-wide">
+      <div class="panel-head">
+        <p class="panel-kicker">Why this page exists 🌊</p>
+        <h2>Built to show the server's core features clearly</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <h3>Static delivery</h3>
+          <p>If this page loads with its stylesheet, <code>GET</code> and file serving work.</p>
+        </article>
+        <article class="feature">
+          <h3>Upload demo</h3>
+          <p>The form below posts multipart data to <code>/upload</code> for a real file drop test.</p>
+        </article>
+        <article class="feature">
+          <h3>Delete demo</h3>
+          <p>The same panel sends a real <code>DELETE</code> request to <code>/upload/&lt;file&gt;</code> and reports the status code back.</p>
+        </article>
+        <article class="feature">
+          <h3>Routing</h3>
+          <p>Use <code>/files/</code>, <code>/old-path</code>, <code>/cgi-bin/echo.py</code> (Python), and <code>/cgi-bin/test.php</code> (PHP) to exercise routes.</p>
+        </article>
+        <article class="feature">
+          <h3>Error pages</h3>
+          <p>Try <code>/missing</code> to see the custom 404 page in the same aesthetic.</p>
+        </article>
+        <article class="feature">
+          <h3>Cookies &amp; sessions</h3>
+          <p>Every response on this site carries a <code>session_id</code> cookie. See it live in the panel below, or visit <code>/session-demo</code>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <p class="panel-kicker">Upload & Delete Room 🫧</p>
+        <h2>Drop a file into the velvet archive</h2>
+      </div>
+      <form class="upload-form" action="/upload" method="post" enctype="multipart/form-data">
+        <label for="file">Choose a file</label>
+        <input id="file" name="file" type="file" required>
+        <button class="button button-solid button-full" type="submit">Upload</button>
+      </form>
+      <p class="panel-note">
+        The page is styled for the project demo, but the upload endpoint is the real test.
+      </p>
+      <p class="panel-note">
+        <a href="/upload/">Browse uploaded files</a> (autoindex) to get an exact filename to delete below.
+      </p>
+      <form class="upload-form" id="delete-form">
+        <label for="delete-filename">Filename to delete (e.g. <code>test.txt</code>)</label>
+        <input id="delete-filename" name="delete-filename" type="text" placeholder="test.txt" required>
+        <button class="button button-solid button-full" type="submit">Delete file</button>
+      </form>
+      <p class="panel-note" id="delete-result"></p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <p class="panel-kicker">Quick tests 🌊</p>
+        <h2>Useful curl checks for evaluation</h2>
+      </div>
+      <pre><code>curl -v http://localhost:8080/
+curl -F "file=@/tmp/test.txt" http://localhost:8080/upload
+curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/files/
+curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/missing
+curl -v http://localhost:8080/cgi-bin/echo.py
+curl -v http://localhost:8080/cgi-bin/test.php
+curl -v -X DELETE http://localhost:8080/upload/test.txt   # 204 on success, 404 if missing</code></pre>
+    </section>
+
+    <section class="panel panel-wide" id="cookie-lab">
+      <div class="panel-head">
+        <p class="panel-kicker">Cookie &amp; session lab 🍪</p>
+        <h2>Proof that cookies and sessions actually work</h2>
+      </div>
+      <p class="panel-copy">
+  This server hands every client an opaque <code>session_id</code> cookie
+  the moment it makes its first request, loading this very page already did it.
+  No JavaScript is involved in setting it; it's a real
+  <code>Set-Cookie</code> response header from the server.
+      </p>
+
+<p class="panel-copy">
+  That cookie is <code>HttpOnly</code> on purpose - JavaScript can never read it, so an
+  XSS bug on this page couldn't steal your session. Because of that, the box below
+  doesn't read <code>document.cookie</code> (it would just be empty); instead it asks
+  the server directly at <code>/session-demo</code>, which recognises the cookie you
+  already have and replies with your visit count.
+</p>
+      <div class="panel-note" id="cookie-readout" style="font-family: monospace; word-break: break-all;">
+        Checking for cookies&hellip;
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <h3>Built-in session demo</h3>
+          <p>
+            <a href="/session-demo">/session-demo</a> reads or creates your
+            session and counts your visits, reload it and the number
+            goes up. <a href="/session-demo?name=Ada">Set a name</a> or
+            <a href="/session-demo?reset=1">reset the session (logout)</a>
+            to see the cookie get expired.
+          </p>
+        </article>
+        <article class="feature">
+          <h3>CGI cookie demo</h3>
+          <p>
+            <a href="/cgi-bin/cookie_test.py">/cgi-bin/cookie_test.py</a> is a
+            Python CGI script that reads the <code>Cookie</code> header via
+            <code>HTTP_COOKIE</code> and sets its own <code>cgi_visits</code>
+            cookie, proof that CGI scripts see and set cookies too.
+          </p>
+        </article>
+      </div>
+      <p class="panel-note">Command-line proof (cookie jar persists across requests):</p>
+      <pre><code>curl -v -c cookies.txt http://localhost:8080/          # server sets session_id
+cat cookies.txt                                          # inspect the stored cookie
+curl -v -b cookies.txt http://localhost:8080/session-demo # same session, visits++
+curl -v -b cookies.txt "http://localhost:8080/session-demo?reset=1"  # logout</code></pre>
+    </section>
+
+    <section class="panel panel-wide">
+      <div class="panel-head">
+        <p class="panel-kicker">Gallery notes 🐚</p>
+        <h2>Aesthetic direction</h2>
+      </div>
+      <div class="panel-copy">
+  <p>
+    The design follows moonlight beneath the ocean, where sea foam drifts past
+    cold glass and a little server room quietly waits in the deep. 🌊
+  </p>
+
+  <p>
+    Somewhere beneath Ocean Blvd, I keep my webserver underwater, because
+    apparently hosting it on land was not dramatic enough. 🌊
+  </p>
+
+  <p>
+    The machines hum in the dark, cables disappear into the blue, and somehow
+    even my 404 errors find their way down here. 🌊
+  </p>
+</div>
+      <div class="route-links">
+        <a href="/files/">Autoindex room</a>
+        <a href="/errors/404.html">404 page</a>
+        <a href="/errors/50x.html">50x page</a>
+        <a href="/cgi-bin/echo.py">Python CGI</a>
+        <a href="/cgi-bin/test.php">PHP CGI</a>
+        <a href="/session-demo">Session demo</a>
+        <a href="/cgi-bin/cookie_test.py">CGI cookie demo</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <p>webserv project demo · static site + upload route + CGI route + redirects + cookies/sessions</p>
+  </footer>
+
+  <script>
+    (function () {
+      var el = document.getElementById("cookie-readout");
+      if (!el) return;
+      el.textContent = "Asking the server...";
+      fetch("/session-demo", { credentials: "same-origin" })
+        .then(function (resp) {
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          return resp.text();
+        })
+        .then(function (html) {
+          var doc = new DOMParser().parseFromString(html, "text/html");
+          var visits = doc.getElementById("visit-count");
+          var origin = doc.getElementById("session-origin");
+          var visitsText = visits ? visits.textContent : "?";
+          var originText = origin ? origin.textContent : "unknown";
+          el.innerHTML =
+            "\u2705 session_id cookie confirmed by the server (HttpOnly, so " +
+            "JavaScript never sees it directly). Session is <strong>" + originText +
+            "</strong>, visit #" + visitsText + ". <a href=\"/session-demo\">Open the full demo</a>.";
+        })
+        .catch(function () {
+          el.textContent =
+            "Couldn't reach /session-demo to confirm the cookie - is the server still running?";
+        });
+    })();
+
+    (function () {
+      var form = document.getElementById("delete-form");
+      var input = document.getElementById("delete-filename");
+      var result = document.getElementById("delete-result");
+      if (!form || !input || !result) return;
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = input.value.trim();
+        if (!name) return;
+        result.textContent = "Sending DELETE …";
+        fetch("/upload/" + encodeURIComponent(name), { method: "DELETE" })
+          .then(function (res) {
+            if (res.status === 204) {
+              result.textContent = "✅ 204 No Content — \"" + name + "\" was deleted.";
+            } else if (res.status === 404) {
+              result.textContent = "⚠️ 404 Not Found — no such file in /upload/. Check the filename via \"Browse uploaded files\" above.";
+            } else if (res.status === 403) {
+              result.textContent = "⛔ 403 Forbidden — that path is a directory or not permitted.";
+            } else {
+              result.textContent = "Server responded with status " + res.status + ".";
+            }
+          })
+          .catch(function (err) {
+            result.textContent = "Request failed: " + err;
+          });
+      });
+    })();
+  </script>
+</body>
+</html>

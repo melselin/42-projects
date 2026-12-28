@@ -1,0 +1,77 @@
+volumes:
+  wordpress_data:
+    driver: local
+    driver_opts:
+      device: /home/mwelfrin/data/wordpress
+      type: none
+      o: bind
+  mariadb_data:
+    driver: local
+    driver_opts:
+      device: /home/mwelfrin/data/mariadb
+      type: none
+      o: bind
+
+networks:
+  inception:
+
+services:
+  mariadb:
+    build: ./requirements/mariadb
+    container_name: mariadb
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - inception
+    restart: unless-stopped
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      start_period: 20s
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  wordpress:
+    build: ./requirements/wordpress
+    container_name: wordpress
+    volumes:
+      - wordpress_data:/var/www/wordpress
+    networks:
+      - inception
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    restart: unless-stopped
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -x php-fpm7.4 >/dev/null"]
+      start_period: 120s
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  nginx:
+    build: ./requirements/nginx
+    container_name: nginx
+    ports:
+      - "443:443"
+    volumes:
+      - wordpress_data:/var/www/wordpress
+    networks:
+      - inception
+    depends_on:
+      wordpress:
+        condition: service_healthy
+    restart: unless-stopped
+
+  static:
+    build: ./requirements/bonus/static_website
+    container_name: static
+    ports:
+      - "8080:8080"
+    networks:
+      - inception
+    restart: unless-stopped

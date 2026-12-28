@@ -1,0 +1,6 @@
+This is a static sample file served straight from ./www/files.
+
+It exists purely so the "/files/" autoindex listing has something to
+show. It is not related to the /upload endpoint — files you upload
+through the form land in ./www/uploads and are listed at /upload/
+instead.

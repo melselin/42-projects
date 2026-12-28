@@ -1,0 +1,218 @@
+/* webserv test page — style.css */
+
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:       #f5f2eb;
+  --bg2:      #ede9e0;
+  --surface:  #ffffff;
+  --border:   #d4cfc4;
+  --text:     #1a1814;
+  --text2:    #6b6559;
+  --text3:    #9c9285;
+  --green:    #2d6a4f;
+  --green-bg: #eaf4ee;
+  --blue:     #1a4f8a;
+  --blue-bg:  #eaf0f8;
+  --orange:   #b84a00;
+  --orange-bg:#fdf0e8;
+  --red:      #8a1a1a;
+  --mono:     'IBM Plex Mono', monospace;
+  --sans:     'IBM Plex Sans', sans-serif;
+}
+
+html {
+  font-size: 15px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-weight: 400;
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ── */
+
+header {
+  padding: 48px 40px 40px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  background: var(--green-bg);
+  color: var(--green);
+  border: 1px solid var(--green);
+  padding: 3px 10px;
+  border-radius: 2px;
+  margin-bottom: 14px;
+}
+
+header h1 {
+  font-family: var(--mono);
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.tagline {
+  font-size: 14px;
+  color: var(--text2);
+}
+
+/* ── Main ── */
+
+main {
+  flex: 1;
+  padding: 32px 40px 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-content: start;
+}
+
+/* ── Cards ── */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 24px 26px;
+}
+
+.card h2 {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--text2);
+  margin-bottom: 10px;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Code / pre ── */
+
+code {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--bg2);
+  padding: 1px 5px;
+  border-radius: 2px;
+  color: var(--text);
+}
+
+pre {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  margin-top: 8px;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--text2);
+}
+
+/* ── Checklist ── */
+
+.checklist {
+  list-style: none;
+}
+
+.checklist li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--bg2);
+  font-size: 13px;
+  color: var(--text2);
+}
+
+.checklist li:last-child {
+  border-bottom: none;
+}
+
+.checklist code {
+  font-size: 12px;
+}
+
+/* ── Method badges ── */
+
+.method {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  padding: 2px 6px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.method.get {
+  background: var(--blue-bg);
+  color: var(--blue);
+  border: 1px solid #b8cfe8;
+}
+
+.method.post {
+  background: var(--orange-bg);
+  color: var(--orange);
+  border: 1px solid #e8c8a8;
+}
+
+/* ── Footer ── */
+
+footer {
+  padding: 16px 40px;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+  letter-spacing: .05em;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 760px) {
+  header  { padding: 28px 20px 24px; }
+  main    { padding: 20px 20px 32px; grid-template-columns: 1fr; }
+  footer  { padding: 14px 20px; }
+}

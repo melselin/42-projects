@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>webserv — test page</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="badge">HTTP/1.1`</div>
+    <h1>webserv</h1>
+    <p class="tagline">Your server is running.</p>
+  </header>
+
+  <main>
+
+    <section class="card">
+      <h2>Static file serving</h2>
+      <p>This page was served from disk. If you can read this, <code>GET /index.html</code> and <code>Content-Type: text/html</code> are working correctly.</p>
+      <p>The stylesheet at <code>/style.css</code> is a separate HTTP request — if the page looks styled, that request succeeded too.</p>
+    </section>
+
+    <section class="card">
+      <h2>Quick route checklist</h2>
+      <ul class="checklist">
+        <li><span class="method get">GET</span> <code>/</code> — this page</li>
+        <li><span class="method get">GET</span> <code>/style.css</code> — stylesheet</li>
+        <li><span class="method get">GET</span> <code>/missing</code> — should return 404</li>
+        <li><span class="method get">GET</span> <code>/files/</code> — autoindex listing (if enabled)</li>
+        <li><span class="method post">POST</span> <code>/upload</code> — file upload endpoint</li>
+        <li><span class="method get">GET</span> <code>/cgi-bin/hello.py</code> — CGI script</li>
+        <li><span class="method get">GET</span> <code>/old-path</code> — 301 redirect to <code>/</code></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>curl test commands</h2>
+      <pre><code># Basic GET
+curl -v http://localhost:8080/
+
+# Check status code only
+curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/
+
+# HEAD (no body in response)
+curl -I http://localhost:8080/
+
+# Expect 405 — DELETE not allowed
+curl -s -o /dev/null -w "%{http_code}" -X DELETE http://localhost:8080/
+
+# Expect 404
+curl -s -o /dev/null -w "%{http_code}" http://localhost:8080/missing
+
+# File upload
+curl -F "file=@/tmp/test.txt" http://localhost:8080/upload
+
+# CGI
+curl http://localhost:8080/cgi-bin/hello.py</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>Request echo</h2>
+      <p>This section has no dynamic content — it is a static page. To see request details echoed back, point a CGI script at <code>/cgi-bin/echo.py</code> that prints <code>REQUEST_METHOD</code>, <code>QUERY_STRING</code>, and the HTTP headers from its environment.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>webserv · C++98 · HTTP/1.0</p>
+  </footer>
+
+</body>
+</html>
